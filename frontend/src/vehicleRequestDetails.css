@@ -1,0 +1,33 @@
+.vehicle-request-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+  margin: 0;
+  border-block: 1px solid var(--line);
+  padding: 12px 0;
+  gap: 12px 18px;
+  font-size: 13px;
+}
+.vehicle-request-facts dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.vehicle-request-facts dd {
+  margin: 3px 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.vehicle-request-copy {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.vehicle-request-copy p {
+  margin: 0;
+  white-space: pre-wrap;
+  color: var(--muted);
+}
+.vehicle-request-info {
+  display: grid;
+  gap: 14px;
+}

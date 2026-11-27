@@ -1,0 +1,18 @@
+[Unit]
+Description=Agenda Ponto Com - liberar veiculos sem devolucao na virada do dia
+After=pontocomagendalj-db.service
+Requires=pontocomagendalj-db.service
+
+[Service]
+Type=oneshot
+User=pontocomagenda
+Group=pontocomagenda
+WorkingDirectory=/opt/pontocomagendalj
+EnvironmentFile=/opt/pontocomagendalj/.env
+ExecStart=/opt/pontocomagendalj/.venv/bin/python manage.py release_fleet_daily
+TimeoutStartSec=300
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077

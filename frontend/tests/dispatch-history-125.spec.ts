@@ -1,0 +1,20 @@
+import {test,expect} from '@playwright/test';
+import {setup} from './agenda118-helpers';
+test.use({baseURL:'http://127.0.0.1:8021'});
+for(const mode of ['inbox','appointments'])test(`aviso tratado permite responder pela tela ${mode}`,async({page},info)=>{
+ const {boot,person,job}=await setup(page);
+ const notice={id:'a6b6f71a-d9f0-4331-ab69-09deabc77c6d',appointment:job.id,technician:person.id,technician_name:person.name,message:'Pergunta de teste sobre o valor da ordem de serviço.',created_at:'2030-05-20T11:30:00-03:00',device_created_at:'2030-05-20T11:29:00-03:00',state:'contact',handled_at:'2030-05-20T11:35:00-03:00',handled_by:'Gerência QA',context:{identifier:'QA125',client_name:'Cliente QA',starts_at:'2030-05-20T11:00:00-03:00'},responses:[]};
+ await page.route('**/api/bootstrap/',r=>r.fulfill({json:{...boot,user:{...boot.user,capabilities:{...boot.user.capabilities,receive_dispatch_notices:true,send_team_messages:true}}}}));
+ await page.route('**/api/dispatch-notices/?history=1&offset=*',r=>r.fulfill({json:{results:[notice],next:null}}));
+ await page.route('**/api/team-messages/?*',r=>r.fulfill({json:{results:[{id:notice.id,sender:notice.technician,sender_name:notice.technician_name,subject:'Atendimento #QA125',body:notice.message,kind:'request',created_at:notice.device_created_at,server_received_at:notice.created_at,parent:null,to_office:true,can_reply:true,viewed:true,receipts:[],replies:0,state:'active',version:1,closed_at:notice.handled_at,closed_by:notice.handled_by,can_manage:true,dispatch_source:notice}],next:null}}));
+ await page.route('**/api/team-messages/contacts/',r=>r.fulfill({json:[]}));
+ let sent=false;
+ await page.route('**/api/team-messages/',async r=>{if(r.request().method()==='POST'){const data=r.request().postDataJSON();expect(data.dispatch_notice||data.parent).toBe(notice.id);expect(data.body).toBe('Resposta da gerência para o técnico.');sent=true;await r.fulfill({json:{}});}else await r.fulfill({json:{results:[],next:null}});});
+ await page.reload();await page.getByRole('button',{name:'Abrir menu',exact:true}).click();await page.getByRole('button',{name:'Avisos',exact:true}).click();
+ await expect(page.getByText(notice.message,{exact:true})).toBeVisible();await expect(page.getByText('Contato solicitado',{exact:true})).toBeVisible();
+ if(mode==='appointments')await page.getByRole('button',{name:'Avisos dos atendimentos',exact:true}).click();else await page.locator('.message-list-row').first().click();
+ await page.screenshot({path:info.outputPath('historico.png')});
+ await page.getByRole('button',{name:mode==='appointments'?'Responder ao técnico':'Responder',exact:true}).click();await expect(page.getByText(notice.message,{exact:true})).toBeVisible();
+ await page.getByRole('textbox',{name:'Mensagem',exact:true}).fill('Resposta da gerência para o técnico.');
+ await page.getByRole('button',{name:'Enviar',exact:true}).click();await expect.poll(()=>sent).toBe(true);
+});

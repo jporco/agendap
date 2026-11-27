@@ -1,0 +1,395 @@
+.monitor-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.monitor-day-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 62%;
+}
+.monitor-top .monitor-heading .monitor-day-block h1 {
+  flex: 0 1 auto;
+  max-width: 100%;
+  margin: 0;
+}
+.monitor-holiday-chip {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  max-width: 100%;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.2;
+}
+.monitor-holiday-chip strong {
+  flex: 0 0 auto;
+  font-weight: 600;
+}
+.monitor-holiday-sep {
+  flex: 0 0 auto;
+}
+.monitor-holiday-viewport {
+  overflow: hidden;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.monitor-holiday-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+}
+.monitor-holiday-name {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.monitor-holiday-viewport.is-scrolling .monitor-holiday-track {
+  animation: monitor-holiday-scroll var(--holiday-seconds) linear infinite;
+}
+.monitor-holiday-chip:hover .monitor-holiday-track,
+.monitor-holiday-chip:focus-within .monitor-holiday-track {
+  animation-play-state: paused;
+}
+@keyframes monitor-holiday-scroll {
+  to {
+    transform: translateX(calc(-1 * var(--holiday-distance)));
+  }
+}
+.monitor-fleet-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 150px;
+  min-width: 100px;
+  max-width: 620px;
+  outline-offset: 2px;
+}
+.monitor-fleet-strip > svg {
+  flex: 0 0 auto;
+  color: #83dcc1;
+}
+.monitor-fleet-label {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+.monitor-fleet-viewport {
+  overflow: hidden;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.monitor-fleet-track {
+  display: flex;
+  gap: 32px;
+  width: max-content;
+}
+.monitor-fleet-names {
+  display: block;
+  flex: 0 0 auto;
+  white-space: pre;
+  font-size: clamp(12px, 1.2vw, 16px);
+  font-weight: 650;
+  line-height: 1.4;
+  background: linear-gradient(100deg, #b9f7ce, #79ddec 55%, #a5c9ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+:root[data-theme="light"] .monitor-fleet-names {
+  background-image: linear-gradient(100deg, #23775a, #197f92 55%, #346fa8);
+}
+:root[data-theme="light"] .monitor-fleet-strip > svg {
+  color: #23775a;
+}
+.monitor-fleet-strip.is-scrolling .monitor-fleet-track {
+  animation: monitor-fleet-scroll var(--fleet-seconds) linear infinite;
+}
+.monitor-fleet-strip:hover .monitor-fleet-track,
+.monitor-fleet-strip:focus-within .monitor-fleet-track {
+  animation-play-state: paused;
+}
+.monitor-fleet-strip.is-unavailable .monitor-fleet-names {
+  background: none;
+  color: var(--muted);
+}
+.monitor-car-lane {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  animation: monitor-car-layer var(--car-seconds) steps(1, end) infinite;
+  overflow: hidden;
+  pointer-events: none;
+}
+.monitor-car-button {
+  position: absolute;
+  left: 2px;
+  top: 0;
+  width: 44px;
+  height: 100%;
+  min-height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #a3e1ed;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: monitor-car-drive var(--car-seconds) linear infinite;
+  opacity: 0.76;
+}
+.monitor-car-button:focus-visible {
+  outline: 1px solid #d8f8ff;
+  outline-offset: -2px;
+  border-radius: 5px;
+  opacity: 1;
+}
+.monitor-car-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: monitor-car-turn var(--car-seconds) steps(1, end) infinite;
+}
+.monitor-car-body > svg {
+  animation: monitor-car-bounce 0.8s ease-in-out infinite;
+}
+.monitor-car-dust {
+  position: absolute;
+  left: 1px;
+  bottom: 3px;
+  width: 12px;
+  height: 9px;
+}
+.monitor-car-dust i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #b8d1cf;
+  animation: monitor-car-dust 1.4s ease-out infinite;
+}
+.monitor-car-dust i:nth-child(2) {
+  animation-delay: -0.45s;
+  bottom: 3px;
+}
+.monitor-car-dust i:nth-child(3) {
+  animation-delay: -0.9s;
+}
+.monitor-tech strong.has-vehicle {
+  pointer-events: none;
+  text-shadow:
+    0 1px 3px #081321,
+    0 0 5px #081321;
+}
+.monitor-car-detail dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+  margin: 0 0 22px;
+}
+.monitor-car-detail dl > div {
+  min-width: 0;
+}
+.monitor-car-detail dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 5px;
+}
+.monitor-car-detail dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+@keyframes monitor-fleet-scroll {
+  to {
+    transform: translateX(calc(-1 * var(--fleet-distance)));
+  }
+}
+@keyframes monitor-car-drive {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  48%,
+  52% {
+    transform: translateX(var(--car-distance));
+  }
+}
+@keyframes monitor-car-turn {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+}
+@keyframes monitor-car-bounce {
+  50% {
+    transform: translateY(-0.65px);
+  }
+}
+@keyframes monitor-car-dust {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.7);
+  }
+  20% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-10px, -3px) scale(1.8);
+  }
+}
+@media (max-width: 700px) {
+  .monitor-top {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .monitor-heading {
+    flex-basis: 100%;
+    gap: 12px;
+  }
+  .monitor-day-block {
+    max-width: 58%;
+  }
+  .monitor-fleet-strip {
+    min-width: 95px;
+  }
+  .monitor-fleet-label {
+    display: none;
+  }
+  .monitor-clock {
+    flex: 1 1 auto;
+    text-align: right;
+  }
+  .monitor-car-detail dl {
+    gap: 16px;
+  }
+}
+@media (max-width: 400px) {
+  .monitor-car-detail dl {
+    grid-template-columns: 1fr;
+  }
+  .monitor-tools input {
+    width: 84px;
+  }
+}
+.monitor-car-bubble-lane {
+  position: fixed;
+  z-index: 170;
+  height: 1px;
+  pointer-events: none;
+}
+.monitor-car-bubble-motion {
+  position: absolute;
+  inset: 0;
+  animation: monitor-car-drive var(--car-seconds) linear infinite;
+  pointer-events: none;
+}
+.monitor-car-bubble {
+  position: absolute;
+  top: 0;
+  display: block;
+  width: max-content;
+  max-width: min(196px, calc(100vw - 24px));
+  padding: 4px 8px;
+  border: 1px solid #a9c3d8;
+  border-radius: 11px;
+  background: #e3eff8;
+  color: #1f3c53;
+  font:
+    600 12px/16px "Noto Sans",
+    sans-serif;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  animation: monitor-car-talk 8s ease-in-out infinite;
+  box-shadow: 0 3px 9px #07132133;
+}
+.monitor-car-bubble::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: -5px;
+  width: 8px;
+  height: 8px;
+  background: #e3eff8;
+  border-left: 1px solid #a9c3d8;
+  border-top: 1px solid #a9c3d8;
+  transform: rotate(45deg);
+}
+.monitor-car-bubble.is-left::before {
+  left: auto;
+  right: 9px;
+}
+body:has(dialog[open]) .monitor-car-bubble-lane {
+  visibility: hidden !important;
+}
+@keyframes monitor-car-talk {
+  0%,
+  46%,
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  50%,
+  96% {
+    opacity: 0;
+    transform: translateY(3px) scale(0.96);
+  }
+}
+
+.monitor-fleet-names button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  -webkit-text-fill-color: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.monitor-fleet-names button:focus-visible {
+  outline: 1px solid #83dcc1;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.monitor-car-condition {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 6px;
+}
+.monitor-car-condition h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+.monitor-car-condition p,
+.monitor-car-condition ul {
+  margin: 7px 0;
+  font-size: 13px;
+}
+.monitor-car-condition li {
+  margin: 8px 0;
+}
+@keyframes monitor-car-layer {
+  0% {
+    z-index: 1;
+  }
+  50% {
+    z-index: 3;
+  }
+}

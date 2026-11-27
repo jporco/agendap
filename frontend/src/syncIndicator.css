@@ -1,0 +1,58 @@
+.sync-indicator {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  color: #eab64a;
+  margin-inline: 4px;
+  animation: sync-warning-pulse 2.6s ease-in-out infinite;
+}
+@keyframes sync-warning-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@property --sync-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.monitor-card.has-sync-issue {
+  position: relative;
+  isolation: isolate;
+}
+.monitor-card.has-sync-issue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid #eab64a;
+  border-radius: inherit;
+  pointer-events: none;
+}
+@supports (mask-composite: exclude) {
+  .monitor-card.has-sync-issue::after {
+    border: 0;
+    padding: 2px;
+    background: conic-gradient(
+      from var(--sync-border-angle),
+      #eab64a33 65%,
+      #ffe49a,
+      #eab64a 85%,
+      #eab64a33
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: sync-border-turn 3.5s linear infinite;
+  }
+}
+@keyframes sync-border-turn {
+  to {
+    --sync-border-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sync-indicator:not(.monitor-wall *) {
+    animation: none;
+  }
+}

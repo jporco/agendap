@@ -1,0 +1,24 @@
+[Unit]
+Description=Agenda Ponto Com - fila de relatorios por email
+After=network-online.target pontocomagendalj-db.service
+Requires=pontocomagendalj-db.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+User=pontocomagenda
+Group=pontocomagenda
+WorkingDirectory=/opt/pontocomagendalj
+EnvironmentFile=/opt/pontocomagendalj/.env
+ExecStart=/opt/pontocomagendalj/.venv/bin/python manage.py run_outbox
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/pontocomagendalj/media
+
+[Install]
+WantedBy=multi-user.target

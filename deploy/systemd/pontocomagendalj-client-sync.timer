@@ -1,0 +1,12 @@
+[Unit]
+Description=Agenda Ponto Com - atualizar clientes da loja a cada 15 minutos
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=15min
+RandomizedDelaySec=30s
+Persistent=true
+Unit=pontocomagendalj-client-sync.service
+
+[Install]
+WantedBy=timers.target

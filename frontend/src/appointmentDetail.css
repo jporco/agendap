@@ -1,0 +1,244 @@
+.panel-head-actions {
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  flex-wrap: nowrap;
+}
+.appointment-detail > .panel-head.has-aside {
+  align-items: flex-start;
+}
+.appointment-detail .panel-head-heading .detail-status-badge {
+  flex: 0 0 auto;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.appointment-detail .detail-toolbar {
+  margin-bottom: 12px;
+  gap: 8px;
+}
+.appointment-detail .detail-toolbar > .money-figure {
+  font-size: 17px;
+}
+.appointment-detail .detail-facts {
+  margin: 10px 0;
+  padding: 10px 0;
+  gap: 10px 14px;
+}
+.appointment-detail .detail-fact-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  width: 100%;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.appointment-detail .detail-fact-label {
+  display: block;
+  width: 100%;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.appointment-detail .detail-fact-copy > strong {
+  display: block;
+  margin-top: 0;
+  font-weight: 550;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.appointment-detail .service-name-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  margin-top: 0;
+  font-weight: 550;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.appointment-detail .service-type-edit {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+  flex: 0 0 auto;
+  color: var(--blue);
+}
+.appointment-detail .service-type-edit:hover {
+  background: var(--blue-soft);
+}
+.appointment-detail .detail-narrative {
+  margin: 10px 0;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--blue) 45%, transparent),
+      color-mix(in srgb, var(--orange) 35%, transparent) 55%,
+      color-mix(in srgb, var(--blue) 25%, transparent)
+    )
+      border-box;
+}
+.appointment-detail .requested-work {
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(
+      125deg,
+      color-mix(in srgb, var(--blue) 55%, transparent),
+      color-mix(in srgb, var(--blue) 18%, transparent) 70%,
+      color-mix(in srgb, var(--orange) 28%, transparent)
+    )
+      border-box;
+}
+.appointment-detail .completed-work {
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(
+      125deg,
+      color-mix(in srgb, #159576 55%, transparent),
+      color-mix(in srgb, var(--blue) 22%, transparent) 65%,
+      color-mix(in srgb, #159576 30%, transparent)
+    )
+      border-box;
+}
+.appointment-detail .internal-work {
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(
+      125deg,
+      color-mix(in srgb, var(--muted) 40%, transparent),
+      color-mix(in srgb, var(--orange) 22%, transparent)
+    )
+      border-box;
+}
+.appointment-detail .detail-narrative h4 {
+  margin: 0 0 8px;
+  line-height: 1.35;
+}
+.appointment-detail .detail-narrative .description-text {
+  margin: 0;
+  padding: 0;
+}
+.appointment-detail .completion-meta {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.appointment-detail .detail-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.appointment-detail .detail-actions-start,
+.appointment-detail .detail-actions-end {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.appointment-detail .detail-actions-bar .button {
+  min-height: 30px;
+  padding: 5px 10px;
+  font-size: 11px;
+  gap: 5px;
+}
+.appointment-detail .detail-more {
+  position: relative;
+}
+.appointment-detail .detail-more > .icon-button {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 6px;
+}
+.appointment-detail .detail-more-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 8;
+  min-width: 12.5rem;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 2px;
+}
+.appointment-detail .detail-more-menu > button,
+.appointment-detail .detail-more-menu > a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 550;
+  text-align: left;
+  padding: 7px 8px;
+  border-radius: 5px;
+  min-height: 0;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.appointment-detail .detail-more-menu > button:hover,
+.appointment-detail .detail-more-menu > a:hover {
+  background: var(--surface-2);
+  color: var(--blue);
+}
+.appointment-detail .detail-more-menu > button.is-danger {
+  color: #cf4858;
+}
+.appointment-detail .detail-more-menu > button.is-danger:hover {
+  background: color-mix(in srgb, #cf4858 12%, var(--surface));
+}
+.appointment-detail .service-change-inline {
+  margin: 8px 0 4px;
+}
+
+.same-day-bookings { display: grid; gap: 5px; margin-block: 0 12px; }
+.same-day-bookings > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; }
+.same-day-bookings .text-button { max-width: 100%; text-align: left; overflow-wrap: anywhere; }
+.notice.booking-proximity-tips {
+  display: grid;
+  gap: 6px;
+  margin-block: 0 12px;
+  opacity: 0;
+  transition: opacity 0.32s ease-out;
+}
+.notice.booking-proximity-tips.is-visible { opacity: 1; }
+.notice.booking-proximity-tips > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 10px;
+}
+.notice.booking-proximity-tips .text-button {
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .notice.booking-proximity-tips { transition: none; }
+}

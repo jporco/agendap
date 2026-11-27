@@ -1,0 +1,12 @@
+[Unit]
+Description=Agenda Ponto Com - liberar a frota a meia-noite de Brasilia
+
+[Timer]
+OnCalendar=*-*-* 00:00:00 America/Sao_Paulo
+OnBootSec=30s
+AccuracySec=1s
+Persistent=true
+Unit=pontocomagendalj-fleet-rollover.service
+
+[Install]
+WantedBy=timers.target

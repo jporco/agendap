@@ -1,0 +1,15 @@
+[Unit]
+Description=PostgreSQL da Agenda Ponto Com
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/pontocomagendalj
+ExecStart=/usr/bin/docker compose up -d --wait db
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target

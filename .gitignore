@@ -1,0 +1,16 @@
+.venv/
+.env
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.runtime/
+.pytest_cache/
+.ruff_cache/
+staticfiles/
+media/
+android/.gradle/
+android/**/build/
+android/local.properties
+*.jks
+*.keystore

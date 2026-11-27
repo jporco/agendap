@@ -1,0 +1,25 @@
+.avatar-crop {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 320px);
+  margin: 0 auto 16px;
+  min-width: 0;
+}
+.avatar-crop canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  outline: 1px solid var(--line);
+  touch-action: none;
+  cursor: grab;
+}
+.avatar-crop canvas:active { cursor: grabbing; }
+.avatar-crop label {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-items: center;
+  min-height: 28px;
+}
+.avatar-crop input[type="range"] { width: 100%; }
+.user-photo-crop { flex: 0 0 100%; }

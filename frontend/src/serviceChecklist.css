@@ -1,0 +1,38 @@
+.service-checklist {
+  margin: 8px 0 4px;
+}
+.service-checklist h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+.service-checklist .form-note {
+  margin: 0 0 8px;
+}
+.service-checklist .field {
+  margin-bottom: 8px;
+}
+.service-checklist input,
+.service-checklist select {
+  min-height: 30px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+.service-checklist .checklist-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 6px;
+}
+.service-checklist .checklist-row .field {
+  margin: 0;
+}
+.service-checklist .checkbox-line {
+  margin: 0 0 5px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.service-checklist .button {
+  min-height: 28px;
+  padding: 4px 10px;
+}

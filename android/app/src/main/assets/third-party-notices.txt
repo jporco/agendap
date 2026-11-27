@@ -1,0 +1,5 @@
+libphonenumber 9.0.40
+Copyright Google LLC and contributors.
+https://github.com/google/libphonenumber
+Licensed under the Apache License, Version 2.0.
+The complete license is included in libphonenumber-LICENSE.txt.

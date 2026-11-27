@@ -1,0 +1,210 @@
+.reports-page {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  font-family: "Noto Sans", sans-serif;
+}
+.reports-page h1,
+.reports-page h2,
+.reports-page p {
+  margin: 0;
+}
+.reports-page form {
+  display: grid;
+  gap: 1rem;
+}
+.reports-fields {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.reports-dates,
+.reports-dimensions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.reports-dimensions {
+  margin-top: 0.25rem;
+}
+.reports-dimensions > .field {
+  margin-bottom: 0;
+}
+.reports-picker-trigger {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--input);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 10px 12px;
+  min-height: 41px;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.reports-picker-trigger:hover:not(:disabled) {
+  border-color: var(--blue);
+}
+.reports-client-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+.reports-picker-backdrop {
+  z-index: 220;
+}
+.reports-picker-dialog {
+  width: min(420px, 100%);
+  max-height: min(80vh, 560px);
+  overflow: auto;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+.reports-picker-dialog header h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.reports-picker-dialog > input {
+  width: 100%;
+  box-sizing: border-box;
+}
+.reports-picker-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+.reports-select-actions,
+.reports-actions,
+.reports-pagination,
+.reports-preview-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.reports-select-actions .button {
+  flex: 1 1 8rem;
+  min-height: 2.25rem;
+}
+.reports-page .button {
+  min-height: 2.5rem;
+}
+.reports-options {
+  display: grid;
+  gap: 0.4rem;
+  max-height: 14rem;
+  overflow: auto;
+  padding-right: 0.25rem;
+}
+.reports-options label {
+  display: flex;
+  align-items: start;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+}
+.reports-page input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.15rem;
+  accent-color: #1464d8;
+}
+.reports-pagination {
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+.reports-counts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line, #8593a555);
+}
+.reports-counts dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.reports-counts dt {
+  font-size: 0.85rem;
+}
+.reports-preview-heading {
+  justify-content: space-between;
+}
+.reports-orders {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.reports-orders li {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line, #8593a555);
+}
+.reports-order-title {
+  display: flex;
+  align-items: start;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.reports-order-title span {
+  font-size: 0.85rem;
+}
+.reports-orders dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  margin-bottom: 0;
+}
+.reports-orders dt {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.reports-orders dd {
+  margin: 0.25rem 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.reports-orders .is-excluded {
+  opacity: 0.65;
+}
+.reports-page :focus-visible {
+  outline: 2px solid #f58a24;
+  outline-offset: 3px;
+}
+@media (max-width: 1100px) {
+  .reports-dates,
+  .reports-dimensions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .reports-dates,
+  .reports-dimensions,
+  .reports-orders dl {
+    grid-template-columns: 1fr;
+  }
+  .reports-counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reports-actions .button {
+    flex: 1 1 100%;
+  }
+  .reports-pagination {
+    justify-content: center;
+  }
+}

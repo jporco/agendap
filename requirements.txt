@@ -1,0 +1,8 @@
+Django>=5.2.8,<5.3
+djangorestframework>=3.16,<3.17
+psycopg[binary]>=3.2,<4
+Pillow>=12,<13
+python-dotenv>=1.1,<2
+gunicorn>=23,<24
+reportlab>=5.0.1,<5.1
+pypdf>=6.21.1,<7

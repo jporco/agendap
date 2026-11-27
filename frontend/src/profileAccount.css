@@ -1,0 +1,81 @@
+.profile-account {
+  position: relative;
+  flex-shrink: 0;
+}
+.profile-account-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 1100;
+  min-width: 190px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px #0003;
+}
+.profile-account-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.profile-account-menu button:hover,
+.profile-account-menu button:focus-visible {
+  background: #4488dd22;
+  outline: 2px solid #5599dd55;
+  outline-offset: -2px;
+}
+.profile-account-menu button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.profile-password-form .dialog-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+.profile-password-form .dialog-actions .button {
+  width: 100%;
+  min-height: 38px;
+  margin: 0;
+  justify-content: center;
+}
+.profile-account-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 9px 10px 11px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.profile-account-identity > span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+.profile-account-identity strong,
+.profile-account-identity small {
+  overflow-wrap: anywhere;
+}
+.profile-account-identity small {
+  color: var(--muted);
+}
+.profile-account-menu {
+  width: clamp(190px, 60vw, 240px);
+}
+.profile-account-menu .profile-account-signout {
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+}

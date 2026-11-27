@@ -1,0 +1,46 @@
+.photo-drop {
+  border-radius: 8px;
+  outline-offset: 3px;
+}
+.photo-drop .upload-zone {
+  width: 100%;
+  margin: 0;
+}
+.photo-drop:focus-visible,
+.photo-drop.is-dragging {
+  outline: 2px solid var(--blue);
+}
+.photo-drop.is-dragging .upload-zone {
+  background: color-mix(in srgb, var(--blue) 12%, var(--surface));
+}
+.photo-drop small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.execution-photo-editor {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  margin: 10px 0;
+}
+.execution-photo-editor h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+.execution-photo-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 8px 0;
+}
+.execution-photo-pending {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}

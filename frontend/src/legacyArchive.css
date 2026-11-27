@@ -1,0 +1,69 @@
+.legacy-archive {
+  min-width: 0;
+}
+.legacy-summary {
+  margin: 18px 0;
+}
+.legacy-summary h2 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+.legacy-summary p {
+  margin: 6px 0;
+}
+.legacy-results-heading,
+.legacy-pagination,
+.legacy-results-heading > span,
+.legacy-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.legacy-results-heading {
+  justify-content: space-between;
+  margin: 16px 0 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.legacy-actions {
+  flex-wrap: wrap;
+}
+.legacy-archive td {
+  vertical-align: top;
+}
+.legacy-archive td:first-child {
+  min-width: 210px;
+  width: 28%;
+}
+.legacy-archive td:nth-child(2) {
+  min-width: 160px;
+}
+.legacy-archive td:nth-child(3) {
+  width: 38%;
+  min-width: 210px;
+}
+.legacy-archive td small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+.legacy-description {
+  white-space: pre-line;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.legacy-original {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: 11px;
+}
+.legacy-archive .legacy-pagination button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

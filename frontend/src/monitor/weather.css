@@ -1,0 +1,214 @@
+.monitor-weather {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  height: 28px;
+  min-width: 52px;
+  padding: 2px 5px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font:
+    600 14px/1 "Noto Sans",
+    sans-serif;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.monitor-weather:hover,
+.monitor-weather:focus-visible {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.monitor-weather:disabled {
+  cursor: default;
+  color: var(--muted);
+}
+.monitor-weather.is-stale {
+  border-bottom-color: #d9ad65;
+}
+.weather-symbol {
+  flex: 0 0 auto;
+  color: #98bfd8;
+}
+.weather-symbol.is-clear,
+.weather-symbol.is-partly_cloudy {
+  color: #e9bb62;
+}
+.weather-symbol.is-rain,
+.weather-symbol.is-sleet,
+.weather-symbol.is-snow {
+  color: #7dc4ee;
+}
+.weather-symbol.is-storm {
+  color: #b9a5ef;
+}
+:root[data-theme="light"] .weather-symbol.is-clear,
+:root[data-theme="light"] .weather-symbol.is-partly_cloudy {
+  color: #9b650b;
+}
+:root[data-theme="light"] .weather-symbol.is-rain,
+:root[data-theme="light"] .weather-symbol.is-sleet,
+:root[data-theme="light"] .weather-symbol.is-snow {
+  color: #2378aa;
+}
+:root[data-theme="light"] .weather-symbol.is-cloudy,
+:root[data-theme="light"] .weather-symbol.is-unknown,
+:root[data-theme="light"] .weather-symbol.is-fog {
+  color: #617c90;
+}
+.weather-now {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.weather-now-label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.weather-now strong {
+  display: block;
+  font-size: 28px;
+  line-height: 1.25;
+}
+.weather-now p {
+  margin: 3px 0 0;
+  font-size: 13px;
+}
+.weather-measures {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+.weather-measures span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.weather-content h3 {
+  margin: 17px 0 10px;
+  font-size: 14px;
+}
+.weather-week {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+}
+.weather-week th {
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  text-align: left;
+  padding: 0 8px 8px;
+}
+.weather-week td {
+  padding: 9px 8px;
+  border-top: 1px solid var(--line);
+  background: transparent;
+}
+.weather-week th:first-child,
+.weather-week td:first-child {
+  padding-left: 0;
+}
+.weather-week th:last-child,
+.weather-week td:last-child {
+  padding-right: 0;
+}
+.weather-day {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.weather-day strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.weather-day small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+.weather-high {
+  color: #eeb477;
+  font-weight: 600;
+}
+.weather-low {
+  color: #8acaf5;
+  font-weight: 600;
+}
+:root[data-theme="light"] .weather-high {
+  color: #9d4c14;
+}
+:root[data-theme="light"] .weather-low {
+  color: #236ca1;
+}
+.weather-separator,
+.weather-dry {
+  color: var(--muted);
+}
+.weather-rain {
+  color: #8acaf5;
+}
+:root[data-theme="light"] .weather-rain {
+  color: #236ca1;
+}
+.weather-credit {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.weather-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.weather-stale {
+  font-size: 12px;
+  color: #d1a153;
+  margin: 10px 0;
+}
+@media (max-width: 500px) {
+  .weather-now {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .weather-measures {
+    gap: 7px;
+    font-size: 11px;
+  }
+  .weather-week {
+    font-size: 12px;
+  }
+  .weather-week td {
+    padding: 9px 4px;
+  }
+  .weather-week th {
+    padding: 0 4px 8px;
+  }
+  .weather-day {
+    gap: 6px;
+  }
+  .monitor-heading {
+    gap: 8px;
+  }
+  .monitor-weather {
+    min-width: 45px;
+    padding: 2px;
+  }
+}

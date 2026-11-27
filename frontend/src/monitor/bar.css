@@ -1,0 +1,463 @@
+.monitor-tech {
+  position: relative;
+  display: block;
+  min-height: calc(var(--name-size, 14px) * 1.15 + 10px);
+  padding: 5px 8px;
+  overflow: visible;
+  background: #0d2748;
+  isolation: isolate;
+  container-type: inline-size;
+}
+/* Badge overlays left free zone; name stays true center of full header. */
+.monitor-tech-lead {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  /* Soft ceiling; MonthBadge.fitWidth tightens to name edge. */
+  max-width: min(50%, 11rem);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.monitor-tech-lead .monitor-month-badge {
+  margin-right: 0;
+  pointer-events: auto;
+}
+.monitor-tech > strong {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  box-sizing: border-box;
+  width: max-content;
+  /* Equal side reserve: wide = ignore badge; tight = shrink/ellipsis before overlap. */
+  max-width: calc(100% - 2 * clamp(1.5rem, 22%, 7rem));
+  min-width: 0;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.monitor-fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* Status colors stay on ::before (static). Soft seamless shimmer on ::after layer
+   via .monitor-fill glow child — see .monitor-fill-glow. */
+.monitor-tech .monitor-fill::before,
+.monitor-tech.is-travel .monitor-fill::before,
+.monitor-tech.is-visit .monitor-fill::before,
+.monitor-tech.is-paused .monitor-fill::before,
+.monitor-tech.is-late .monitor-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(105deg, #09182e, #16386a 42%, #0e2c52 68%, #1a4a86);
+  pointer-events: none;
+}
+.monitor-tech.is-travel .monitor-fill::before {
+  background: linear-gradient(100deg, #6a3208, #ee962c 46%, #8a4a10);
+}
+.monitor-tech.is-visit .monitor-fill::before {
+  background: linear-gradient(100deg, #0c3d34, #1f8a5b 40%, #14507a);
+}
+.monitor-tech.is-paused .monitor-fill::before {
+  background: linear-gradient(100deg, #243040, #3c4b5e 50%, #2a3646);
+}
+.monitor-tech.is-late .monitor-fill::before {
+  background: linear-gradient(100deg, #4a1014, #c43737 48%, #6e181c);
+}
+.monitor-fill-glow {
+  position: absolute;
+  inset: 0 0 0 -100%;
+  z-index: 1;
+  pointer-events: none;
+  background-image: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 18%,
+    rgba(255, 255, 255, 0.14) 28%,
+    rgba(255, 255, 255, 0.04) 38%,
+    transparent 50%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.04) 68%,
+    rgba(255, 255, 255, 0.14) 78%,
+    rgba(255, 255, 255, 0.04) 88%,
+    transparent 100%
+  );
+
+  opacity: 0.85;
+  animation: monitor-bar 18s linear infinite;
+}
+.monitor-tech.is-travel .monitor-fill-glow {
+  background-image: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 210, 140, 0.08) 18%,
+    rgba(255, 230, 180, 0.22) 28%,
+    rgba(255, 210, 140, 0.08) 38%,
+    transparent 50%,
+    transparent 50%,
+    rgba(255, 210, 140, 0.08) 68%,
+    rgba(255, 230, 180, 0.22) 78%,
+    rgba(255, 210, 140, 0.08) 88%,
+    transparent 100%
+  );
+  animation-duration: 12s;
+}
+.monitor-tech.is-visit .monitor-fill-glow {
+  background-image: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(170, 255, 220, 0.07) 18%,
+    rgba(200, 255, 235, 0.18) 28%,
+    rgba(170, 255, 220, 0.07) 38%,
+    transparent 50%,
+    transparent 50%,
+    rgba(170, 255, 220, 0.07) 68%,
+    rgba(200, 255, 235, 0.18) 78%,
+    rgba(170, 255, 220, 0.07) 88%,
+    transparent 100%
+  );
+  animation-duration: 14s;
+}
+.monitor-tech.is-paused .monitor-fill-glow {
+  opacity: 0.45;
+  animation-duration: 26s;
+}
+.monitor-tech.is-late .monitor-fill-glow {
+  background-image: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 170, 170, 0.08) 18%,
+    rgba(255, 210, 210, 0.2) 28%,
+    rgba(255, 170, 170, 0.08) 38%,
+    transparent 50%,
+    transparent 50%,
+    rgba(255, 170, 170, 0.08) 68%,
+    rgba(255, 210, 210, 0.2) 78%,
+    rgba(255, 170, 170, 0.08) 88%,
+    transparent 100%
+  );
+  animation-duration: 8s;
+}
+.monitor-tech.is-cheer {
+  animation: monitor-shake 0.42s linear 2;
+}
+.monitor-tech.is-cheer .monitor-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(238, 150, 44, 0.12) 35%,
+    rgba(255, 220, 160, 0.55) 50%,
+    rgba(238, 150, 44, 0.12) 65%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  animation: monitor-shine 0.9s ease-out 1;
+  pointer-events: none;
+}
+.monitor-tech strong {
+  animation: monitor-name 7s ease-in-out infinite;
+}
+.monitor-tech.is-late strong {
+  animation-duration: 1.6s;
+}
+.monitor-tech.is-paused strong {
+  animation: none;
+}
+/* Keep absolute center while soft letter-spacing pulse runs. */
+@keyframes monitor-name {
+  0%,
+  100% {
+    opacity: 0.88;
+    letter-spacing: 0;
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    opacity: 1;
+    letter-spacing: 0.35px;
+    transform: translate(-50%, -50%);
+  }
+}
+.monitor-zzz {
+  position: absolute;
+  top: 0;
+  right: 7px;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 10px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+.monitor-zzz i {
+  display: inline-block;
+  font-style: normal;
+  animation: monitor-zzz 1.7s ease-in-out infinite;
+}
+.monitor-zzz i:nth-child(2) {
+  animation-delay: 0.22s;
+}
+.monitor-zzz i:nth-child(3) {
+  animation-delay: 0.44s;
+}
+.monitor-pop {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  z-index: 40;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffe4b0;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 0 8px rgba(238, 150, 44, 0.45);
+  animation: monitor-pop 1.1s ease-out forwards;
+}
+/* One period travel over dual-period gradient → seamless loop (no hitch). */
+@keyframes monitor-bar {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .monitor-fill-glow {
+    animation: none;
+    opacity: 0.35;
+  }
+  .monitor-pop,
+  .monitor-tech.is-cheer,
+  .monitor-tech.is-cheer .monitor-fill::after {
+    animation: none;
+  }
+  .monitor-pop {
+    opacity: 0;
+  }
+}
+@keyframes monitor-zzz {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(1px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+@keyframes monitor-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-1.5px);
+  }
+  75% {
+    transform: translateX(1.5px);
+  }
+}
+@keyframes monitor-shine {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -40% 0;
+  }
+}
+@keyframes monitor-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 4px) scale(0.9);
+  }
+  18% {
+    opacity: 0.95;
+    transform: translate(-50%, -2px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -18px) scale(0.98);
+  }
+}
+
+.monitor-absence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid #8294ad;
+  border-radius: 6px;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent,
+    transparent 7px,
+    #8294ad0b 7px,
+    #8294ad0b 8px
+  );
+  font-size: var(--client-size, 14px);
+  text-align: center;
+}
+.monitor-absence time {
+  white-space: nowrap;
+  color: var(--muted);
+}
+.monitor-absence .absence-kind {
+  font-size: inherit;
+  font-weight: 700;
+  background-image: linear-gradient(
+    105deg,
+    rgba(150, 172, 198, 0.42) 0%,
+    rgba(210, 224, 242, 0.78) 38%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(186, 204, 228, 0.72) 62%,
+    rgba(150, 172, 198, 0.42) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: monitor-absence-sheen 8.5s ease-in-out infinite;
+}
+.monitor-absence.is-vacation .absence-kind {
+  background-image: linear-gradient(
+    105deg,
+    rgba(198, 168, 130, 0.4) 0%,
+    rgba(242, 214, 176, 0.78) 38%,
+    rgba(255, 245, 230, 0.55) 50%,
+    rgba(228, 196, 158, 0.72) 62%,
+    rgba(198, 168, 130, 0.4) 100%
+  );
+}
+.monitor-absence span {
+  overflow-wrap: anywhere;
+}
+@keyframes monitor-absence-sheen {
+  0%,
+  100% {
+    background-position: 100% 50%;
+  }
+  50% {
+    background-position: 0% 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .monitor-absence .absence-kind {
+    animation: none;
+    background-position: 40% 50%;
+  }
+}
+.monitor-stack .monitor-hold {
+  display: grid;
+  border: 1px dashed #c39339;
+  padding: 8px 10px;
+  gap: 7px;
+}
+.monitor-hold .monitor-hold-range {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  font-size: var(--client-size, 14px);
+  overflow: visible;
+}
+.monitor-stack .monitor-hold .monitor-hold-meta {
+  display: block;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 11px;
+  width: 100%;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.monitor-hold-meta strong {
+  margin-right: auto;
+  font-size: inherit;
+}
+.monitor-hold-meta em {
+  color: #ef5350;
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+}
+:root[data-theme="dark"] .monitor-stack .monitor-hold {
+  border-color: #c39339;
+}
+
+.monitor-tech-initial { display: none; }
+
+.monitor-portrait {
+  --portrait-size: clamp(17px, calc(var(--name-size, 14px) * 1.12), 30px);
+  position: absolute;
+  top: calc(50% - var(--portrait-size) / 2);
+  right: 8px;
+  z-index: 4;
+  width: var(--portrait-size);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 6px;
+  outline: 1px solid #e2f5ff80;
+  box-shadow: 0 0 5px #9cd9ff50;
+  transform-origin: top right;
+  transition: transform 160ms ease-out;
+}
+.monitor-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.monitor-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, #fff6 50%, transparent 70%);
+  transform: translateX(-125%);
+  animation: monitor-portrait-shine 18s ease-in-out 3s infinite;
+  pointer-events: none;
+}
+@keyframes monitor-portrait-shine {
+  0% { transform: translateX(-125%); }
+  10%, 100% { transform: translateX(125%); }
+}
+.monitor-tech:has(.monitor-portrait:is(:hover, :focus-visible)) { z-index: 3; }
+.monitor-portrait:is(:hover, :focus-visible) { transform: scale(1.85); }
+
+@container (min-width: 231px) {
+  .monitor-portrait { display: block; }
+  .monitor-zzz:has(~ .monitor-portrait) { right: 42px; }
+}
+@container (max-width: 230px) {
+  .monitor-portrait { display: none; }
+}
+@container (max-width: 125px) {
+  .monitor-tech-name { display: none; }
+  .monitor-tech-initial { display: inline; }
+  .monitor-zzz { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .monitor-portrait { transition: none; }
+  .monitor-portrait::after { animation: none; }
+}

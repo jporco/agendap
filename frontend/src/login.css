@@ -1,0 +1,142 @@
+.login-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bg);
+  --login-dot: rgba(20, 48, 80, 0.16);
+  --login-glow: 0.2;
+}
+:root[data-theme="dark"] .login-page {
+  --login-dot: rgba(255, 255, 255, 0.14);
+  --login-glow: 0.36;
+}
+.login-fx,
+.login-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.login-fx {
+  z-index: 0;
+}
+.login-overlay {
+  z-index: 2;
+}
+.login-brand,
+.login-form {
+  position: relative;
+  z-index: 1;
+}
+.login-brand::after,
+.login-form::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--login-dot) 1.15px, transparent 1.15px);
+  background-size: 32px 32px;
+}
+.login-brand > *,
+.login-form > * {
+  position: relative;
+  z-index: 1;
+}
+.login-brand {
+  --login-dot: rgba(21, 52, 81, 0.22);
+}
+:root[data-theme="dark"] .login-brand {
+  --login-dot: rgba(48, 33, 22, 0.22);
+}
+.login-brand {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--login-hero) 84%, transparent),
+    color-mix(in srgb, var(--login-hero-end) 88%, transparent)
+  );
+}
+.login-form {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+}
+.login-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: var(--login-glow);
+}
+.login-glow-a {
+  top: -12%;
+  left: 8%;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, var(--blue) 0%, transparent 70%);
+  animation: login-orb-a 18s ease-in-out infinite alternate;
+}
+.login-glow-b {
+  right: -8%;
+  bottom: -18%;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, var(--orange) 0%, transparent 70%);
+  animation: login-orb-b 24s ease-in-out infinite alternate;
+}
+.login-laser {
+  position: absolute;
+  opacity: 0.55;
+}
+.login-laser-h {
+  top: 28%;
+  left: -20%;
+  width: 220px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent);
+  animation: login-laser-h 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.login-laser-v {
+  top: -20%;
+  left: 68%;
+  width: 1px;
+  height: 220px;
+  background: linear-gradient(180deg, transparent, var(--orange), transparent);
+  animation: login-laser-v 11s cubic-bezier(0.4, 0, 0.2, 1) 2s infinite;
+}
+@keyframes login-orb-a {
+  50% { transform: translate(90px, 60px) scale(1.12); }
+  100% { transform: translate(-50px, 110px) scale(0.92); }
+}
+@keyframes login-orb-b {
+  50% { transform: translate(-100px, -70px) scale(1.15); }
+  100% { transform: translate(60px, -90px) scale(0.94); }
+}
+@keyframes login-laser-h {
+  to { left: 110%; }
+}
+@keyframes login-laser-v {
+  to { top: 110%; }
+}
+.login-theme button,
+.login-pills > span,
+.login-form .button {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s, border-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+.login-theme button:hover {
+  transform: translateY(-1px) scale(1.04);
+  color: var(--blue);
+}
+.login-pills > span:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue);
+  box-shadow: 0 8px 18px #145ed729;
+}
+.login-form .button.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px #ee791c59;
+}
+@media (max-width: 760px) {
+  .login-glow-a,
+  .login-glow-b {
+    width: 280px;
+    height: 280px;
+  }
+}

@@ -1,0 +1,41 @@
+plugins { id 'com.android.application' }
+def releaseVersion = new Properties()
+rootProject.file('version.properties').withInputStream { releaseVersion.load(it) }
+android {
+    namespace 'br.com.pontocom.agenda'
+    compileSdk 35
+    testBuildType project.hasProperty('releaseQa') ? 'release' : 'debug'
+    defaultConfig {
+        applicationId 'br.com.pontocom.agenda'
+        minSdk 23
+        targetSdk 35
+        versionCode releaseVersion.getProperty('versionCode').toInteger()
+        versionName releaseVersion.getProperty('versionName')
+        if (project.hasProperty('fleetLocal')) {
+            applicationId 'br.com.pontocom.agenda.fleetlocal'
+            versionName releaseVersion.getProperty('versionName') + '-frota-local'
+        }
+        manifestPlaceholders = [appLabel: project.hasProperty('fleetLocal') ? 'Agenda · Frota local' : 'Ponto Com Agenda']
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    signingConfigs {
+        release {
+            if (System.getenv('AGENDA_KEYSTORE')) {
+                storeFile file(System.getenv('AGENDA_KEYSTORE'))
+                storePassword System.getenv('AGENDA_STORE_PASSWORD')
+                keyAlias 'agenda'
+                keyPassword System.getenv('AGENDA_STORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release { signingConfig signingConfigs.release; minifyEnabled false }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'com.googlecode.libphonenumber:libphonenumber:9.0.40'
+    implementation 'androidx.exifinterface:exifinterface:1.4.2'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'junit:junit:4.13.2'
+}

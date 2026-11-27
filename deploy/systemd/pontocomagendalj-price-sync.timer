@@ -1,0 +1,12 @@
+[Unit]
+Description=Agenda Ponto Com - consultar valores da loja a cada 15 minutos
+
+[Timer]
+OnCalendar=*-*-* *:00,15,30,45:00
+RandomizedDelaySec=30s
+Persistent=true
+Unit=pontocomagendalj-price-sync.service
+
+[Install]
+WantedBy=timers.target
+

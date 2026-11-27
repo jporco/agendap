@@ -1,0 +1,277 @@
+.settings-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.settings-tab-group {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.settings-tab-group-label {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.2;
+}
+.settings-tab-group-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.settings-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.25;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 8%, transparent);
+  transition:
+    background 0.16s ease-out,
+    border-color 0.16s ease-out,
+    color 0.16s ease-out,
+    box-shadow 0.16s ease-out,
+    opacity 0.16s ease-out,
+    transform 0.12s ease-out;
+}
+.settings-tabs button:hover {
+  color: var(--blue);
+  border-color: color-mix(in srgb, var(--blue) 42%, var(--line));
+  background: var(--surface-2);
+}
+.settings-tabs button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.settings-tabs button.active {
+  color: var(--orange, #e8943a);
+  background: color-mix(in srgb, var(--orange, #e8943a) 16%, var(--surface));
+  border-color: color-mix(in srgb, var(--orange, #e8943a) 55%, var(--line));
+  font-weight: 650;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--orange, #e8943a) 16%, transparent);
+}
+.settings-tab-panel {
+  animation: settings-tab-in 0.2s ease-out;
+}
+@keyframes settings-tab-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings-tabs button {
+    transition: none;
+  }
+  .settings-tab-panel {
+    animation: none;
+  }
+}
+.settings-layout.settings-tabbed {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1100px;
+}
+.settings-layout.settings-tabbed.audit-wide,
+.settings-layout.settings-tabbed.notes-wide {
+  max-width: none;
+}
+.settings-tabbed [hidden] {
+  display: none !important;
+}
+.settings-tabbed .integration-list {
+  max-width: none;
+}
+.settings-tabbed .integration-list > div {
+  padding: 16px 0;
+}
+.hours-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 18px 0;
+  min-width: 0;
+}
+.business-hours-group {
+  min-width: 0;
+  margin: 16px 0;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 12px;
+}
+.business-hours-group legend {
+  font-weight: 600;
+  color: var(--text);
+  padding-right: 10px;
+}
+.business-days-selection,
+.business-hours-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.business-hours-summary {
+  width: 100%;
+  margin-top: 16px;
+}
+.business-hours-summary th,
+.business-hours-summary td {
+  text-align: left;
+  padding: 6px 8px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.business-hours-summary th {
+  width: 100px;
+}
+.business-hours-summary caption {
+  text-align: left;
+  color: var(--muted);
+  font-size: 12px;
+  padding-bottom: 10px;
+}
+.business-hours-note {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.business-hours-observation > label:not([hidden]) {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.business-hours-observation textarea {
+  resize: vertical;
+  width: 100%;
+}
+.business-period {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.business-period > label:not(.checkbox-line) {
+  display: grid;
+  gap: 4px;
+  max-width: 100px;
+}
+.business-period input:not([type="checkbox"]) {
+  width: 100%;
+}
+.business-hours {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: normal;
+}
+.business-hours-trigger {
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 4px;
+}
+.business-hours-trigger:hover {
+  background: var(--surface-2);
+}
+.business-hours.open .business-hours-trigger,
+.hours-current.open {
+  color: #15946d;
+}
+.business-hours.on-call .business-hours-trigger,
+.hours-current.on-call {
+  color: #bd8300;
+}
+.business-hours.closed .business-hours-trigger,
+.hours-current.closed {
+  color: #d44747;
+}
+.business-hours-popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: normal;
+  white-space: normal;
+  z-index: 2000;
+}
+.business-hours-popover[hidden] {
+  display: none;
+}
+.business-hours-popover header {
+  position: relative;
+  display: block;
+}
+.business-hours-popover header > div {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 2px 32px 0;
+  text-align: center;
+}
+.business-hours-popover header > .icon-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.hours-current {
+  font-size: 12px;
+  font-weight: 600;
+}
+.business-hours-popover table {
+  width: 100%;
+  max-width: 100%;
+  margin: 12px auto 0;
+  border-collapse: collapse;
+}
+.business-hours-popover th,
+.business-hours-popover td {
+  border-top: 1px solid var(--line);
+  padding: 6px 8px;
+  text-align: left;
+  font-size: 12px;
+  vertical-align: middle;
+  white-space: normal;
+}
+.business-hours-popover th {
+  width: auto;
+  color: var(--muted);
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .settings-tabs .button {
+    flex: 1 1 140px;
+  }
+}

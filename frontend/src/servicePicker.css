@@ -1,0 +1,240 @@
+.service-picker {
+  min-width: 0;
+  position: relative;
+}
+.service-picker-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+}
+.service-picker-input {
+  position: relative;
+  min-width: 0;
+}
+.service-picker-input > input {
+  width: 100%;
+  padding-right: 32px;
+  text-overflow: ellipsis;
+}
+.service-picker-input > button {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 28px;
+  width: 28px;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+}
+.service-picker-list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 3px);
+  left: 0;
+  right: 0;
+  max-height: 230px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 5px 16px #0002;
+}
+.service-picker-list > button,
+.service-picker-list > p {
+  display: block;
+  width: 100%;
+  padding: 9px 10px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font: inherit;
+  font-size: 12px;
+  background: transparent;
+  color: var(--text);
+  white-space: normal;
+}
+.service-picker-list > button {
+  cursor: pointer;
+}
+.service-picker-list > button:hover,
+.service-picker-list > button.active {
+  background: var(--blue-soft);
+}
+.service-picker-list > button[aria-selected="true"] {
+  font-weight: 600;
+  color: var(--blue);
+}
+.booking-extras {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.booking-extras > .text-button {
+  justify-self: start;
+}
+.booking-extra-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(85px, 1fr) 28px;
+  gap: 8px;
+  align-items: end;
+}
+.booking-extra-row .field {
+  min-width: 0;
+  margin: 0;
+}
+.booking-extra-row input {
+  width: 100%;
+  min-width: 0;
+}
+.booking-extra-row > .icon-button {
+  margin-bottom: 4px;
+  padding: 0;
+  width: 28px;
+}
+.booking-extra-state {
+  font-size: 9px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  align-self: center;
+}
+.service-picker-input > input.service-has-display {
+  color: transparent;
+}
+.service-selected-display {
+  position: absolute;
+  inset: 0 32px 0 10px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--text);
+  font-size: 12px;
+}
+.service-selected-display > span {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.service-picker-input:hover
+  .service-selected-display[data-overflow="true"]
+  > span {
+  animation: service-name-pan var(--service-pan-time) ease-in-out;
+}
+@keyframes service-name-pan {
+  0%,
+  12%,
+  100% {
+    transform: translateX(0);
+  }
+  55%,
+  72% {
+    transform: translateX(var(--service-pan));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-picker-input:hover .service-selected-display > span {
+    animation: none;
+  }
+}
+.booking-finance-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: center;
+}
+.booking-finance-actions .text-button {
+  min-height: 24px;
+  margin: 0;
+  gap: 4px;
+}
+.booking-finance-actions .booking-discount-toggle {
+  color: var(--client-os-hover);
+}
+.booking-discount-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.booking-discount-fields > .field {
+  margin: 0;
+  min-width: 0;
+}
+.booking-estimate {
+  margin: 0;
+}
+.client-contract-tags {
+  display: grid;
+  gap: 12px;
+}
+.client-contract-tags > p {
+  margin: 0;
+}
+.contract-tag-options {
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.contract-tag-options legend {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.timeline article p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.client-match--disabled {
+  background: var(--muted);
+}
+.address-check--disabled {
+  color: var(--muted);
+}
+.contract-multi-filter {
+  padding: 6px 10px;
+}
+.contract-multi-filter summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.contract-multi-filter[open] {
+  flex: 1 0 100%;
+  order: 10;
+}
+.client-list-toolbar {
+  flex-wrap: wrap;
+}
+.appointment-audit-trail {
+  margin-bottom: 18px;
+}
+.appointment-audit-trail > summary {
+  cursor: pointer;
+  color: var(--blue);
+  padding: 8px 0;
+}
+.storage-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+  margin: 12px 0;
+}
+.storage-values div {
+  display: grid;
+  gap: 6px;
+}
+.storage-values dt {
+  color: var(--muted);
+}
+.storage-values dd {
+  margin: 0;
+  font-weight: 600;
+}
+.storage-progress {
+  width: 100%;
+  accent-color: var(--blue);
+}

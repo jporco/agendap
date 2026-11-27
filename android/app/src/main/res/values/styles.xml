@@ -1,0 +1,43 @@
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#EC7617</item>
+        <item name="android:alertDialogTheme">@style/AgendaDialog</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F4F7FB</item>
+        <item name="android:navigationBarColor">#F4F7FB</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="AppThemeDark" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#EC7617</item>
+        <item name="android:alertDialogTheme">@style/AgendaDialogDark</item>
+        <item name="android:colorBackground">#111D2C</item>
+        <item name="android:textColorPrimary">#EDF3FB</item>
+        <item name="android:textColorSecondary">#ADBCD0</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#111D2C</item>
+        <item name="android:navigationBarColor">#111D2C</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="AgendaDialog" parent="android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_surface_light</item>
+        <item name="android:colorBackground">#F4F7FB</item>
+        <item name="android:colorAccent">#1769C2</item>
+        <item name="android:textColorPrimary">#172B45</item>
+        <item name="android:textColorSecondary">#536982</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowMinWidthMajor">88%</item>
+        <item name="android:windowMinWidthMinor">88%</item>
+    </style>
+    <style name="AgendaDialogDark" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_surface_dark</item>
+        <item name="android:colorBackground">#162335</item>
+        <item name="android:colorAccent">#78B3FF</item>
+        <item name="android:textColorPrimary">#EDF3FB</item>
+        <item name="android:textColorSecondary">#ADBCD0</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowMinWidthMajor">88%</item>
+        <item name="android:windowMinWidthMinor">88%</item>
+    </style>
+</resources>
