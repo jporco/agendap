@@ -1,4 +1,25 @@
+<p align="center"><img src="docs/portfolio/banner.svg" alt="Agenda Ponto Com"></p>
+
 # Agenda Ponto Com
+
+Sistema de gestão operacional desenvolvido para apoiar equipes de atendimento técnico: planejamento, execução, documentação e acompanhamento em uma única plataforma.
+
+**Tecnologias:** Django REST Framework · React · TypeScript · PostgreSQL · Android
+
+## Visão geral
+
+- Agenda compartilhada, ordens de serviço e reservas de técnicos e veículos.
+- Execução colaborativa, evidências fotográficas, assinaturas e relatórios.
+- Aplicativo Android com fila criptografada offline e sincronização de etapas.
+- Permissões granulares, auditoria e integração de cadastros somente para consulta.
+
+## Demonstração
+
+![Agenda Ponto Com — demonstração](docs/portfolio/demonstracao.png)
+
+*Ilustração da interface elaborada para documentação com informações inteiramente fictícias. Não é uma captura do ambiente em produção.*
+
+## Documentação técnica
 
 Sistema de gestão de atendimentos técnicos com agenda compartilhada, controle de acesso, tabela de serviços, veículos e evidências de execução.
 
